@@ -47,7 +47,7 @@ pub struct Event {
 }
 
 impl Event {
-    fn from(&self, provider: &str) -> bool {
+    pub fn from(&self, provider: &str) -> bool {
         self.provider.eq_ignore_ascii_case(provider)
     }
 
@@ -56,6 +56,7 @@ impl Event {
             || (self.from("Microsoft-Windows-Kernel-General") && self.id == 13)
             || (self.from("EventLog") && self.id == 6006)
             || (self.from("User32") && self.id == 1074)
+            || (self.from("Microsoft-Windows-WER-SystemErrorReporting") && self.id == 1001)
         {
             Kind::Restart
         } else if (self.from("Application Error") && self.id == 1000)
@@ -116,6 +117,7 @@ impl TimelineData {
         });
     }
 
+    #[cfg(test)]
     pub fn last_boot(&self) -> Option<usize> {
         self.events.iter().rposition(Event::boot_marker)
     }

@@ -28,6 +28,7 @@ $interesting = "Level=1 or Level=2 or Level=3" +
     " or (Provider[@Name='User32'] and EventID=1074)" +
     " or (Provider[@Name='Service Control Manager'] and (EventID=7040 or EventID=7045))" +
     " or (Provider[@Name='Windows Error Reporting'] and EventID=1001)" +
+    " or (Provider[@Name='Microsoft-Windows-WER-SystemErrorReporting'] and EventID=1001)" +
     " or (Provider[@Name='Microsoft-Windows-WindowsUpdateClient'] and (EventID=19 or EventID=20 or EventID=43 or EventID=44))"
 
 $events = New-Object 'System.Collections.Generic.List[object]'
